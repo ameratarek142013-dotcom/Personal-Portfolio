@@ -84,17 +84,24 @@ let settingIcon = document.getElementById("settings-toggle");
 let sideBar = document.getElementById("settings-sidebar");
 let closeBtn = document.getElementById("close-settings");
 
+function updateIconPosition() {
+    let sideBarWidth = sideBar.offsetWidth;
+    let isOpen = !sideBar.classList.contains("translate-x-full");
+    settingIcon.style.right = isOpen ? `${sideBarWidth}px` : "0px";
+}
+
 settingIcon.addEventListener("click", function () {
     sideBar.classList.remove("translate-x-full");
-    if (!sideBar.classList.contains("translate-x-full")) {
-        settingIcon.style.right = "320px";
-    }
+    updateIconPosition();
 });
 
 closeBtn.addEventListener("click", function () {
     sideBar.classList.add("translate-x-full");
-    settingIcon.style.right = "0";
+    updateIconPosition();
 });
+
+
+window.addEventListener("resize", updateIconPosition);
 
 
 
